@@ -66,6 +66,6 @@ if __name__ == "__main__":
     X_test = bitstrings_arr[10000:20000]
     
     # save
-    path = './preference_ranking/'
+    path = "datasets/"    
     np.savetxt(path + 'movie_m_' + str(m) + '_n_' + str(n) + '_train.csv', X_train, delimiter=',',  fmt='%d')
     np.savetxt(path + 'movie_m_' + str(m) + '_n_' + str(n) + '_test.csv', X_test, delimiter=',', fmt='%d')

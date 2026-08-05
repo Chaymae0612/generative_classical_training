@@ -7,7 +7,7 @@ from ucimlrepo import fetch_ucirepo
 
 # Parameters
 
-SAVE_PATH = "./mushroom_blocks_m100/"
+SAVE_PATH = "datasets"
 
 DATASET_ID = 73                  # UCI Mushroom dataset
 M_TOTAL = 100                    # final number of photonic modes

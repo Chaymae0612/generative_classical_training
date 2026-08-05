@@ -5,10 +5,8 @@ import numpy as np
 
 
 # Parameters
-
-FILE_PATH = "./preference_ranking/sushi3a.5000.10.order"
-SAVE_PATH = "./preference_ranking/"
-
+FILE_PATH = "datasets/sushi3a.5000.10.order"
+SAVE_PATH = "datasets"
 N_ITEMS = 10
 N_PAIRS_USED = 10             # gives n = 10 photons
 M_ACTIVE = 2 * N_PAIRS_USED   # 20 active modes

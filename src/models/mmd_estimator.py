@@ -9,9 +9,7 @@ from ..helpers.kernels import p_sigma, sample_kernel_operators
 from ..helpers.gurvits import (
     sample_Z_dataset,
     glynn_on_dataset,
-    generalized_glynn_on_dataset,
     unbiased_product_estimate,
-    sample_roots_dataset,
 )
 from ..helpers.circuit import (
     clements_unitary,
@@ -107,6 +105,19 @@ def compute_all_ops(K: Array, U: Array, n: int, Z: Array, target_dataset: Array,
 
 # MMD LOSSES 
 
+# MMD_loss_general is the common implementation of the MMD estimator.
+# It supports all available ansatzes and allows the kernel configuration
+# to be changed through kernel_type, mode_probs, degree, c, and max_weight.
+#
+# The non-general functions defined below, such as MMD_loss,
+# MMD_loss_butterfly, MMD_loss_mzi3, and MMD_loss_haar, are simpler
+# backward-compatible wrappers. They call this same general function
+# with a fixed ansatz, a Gaussian kernel, and mode_probs=None.
+#
+# Therefore, the general and non-general versions compute the same loss
+# when they are given the same ansatz and kernel configuration. The
+# difference is only that the general version exposes more options.
+
 @partial(jax.jit,static_argnames=("m","n","n_samples_operators","n_samples_gurvits","ansatz","kernel_type","degree","max_weight"))
 def MMD_loss_general(
     circuit_parameters: Array,
@@ -168,6 +179,11 @@ def MMD_loss(circuit_parameters, target_dataset, sigma, m, n, key, n_samples_ope
     )
 
 MMD_loss_compact = MMD_loss
+
+
+# Ansatz-specific general wrappers:
+# these functions still use MMD_loss_general internally, but expose the
+# kernel type, mode probabilities, and additional kernel hyperparameters.
 
 @partial(jax.jit, static_argnames=("m", "n", "n_samples_operators", "n_samples_gurvits"))
 def MMD_loss_butterfly(circuit_parameters, target_dataset, sigma, m, n, key, n_samples_operators, n_samples_gurvits, init_state_ind):
